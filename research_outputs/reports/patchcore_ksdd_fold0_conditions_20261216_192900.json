@@ -1,0 +1,75 @@
+{
+  "experiment": "simulated_brightness_contrast_stress_test",
+  "category": "ksdd_fold0",
+  "checkpoint": "models/runs/patchcore_ksdd_fold0_20261216/weights/model.ckpt",
+  "image_size": 256,
+  "n_validation_normal": 42,
+  "n_test_normal": 117,
+  "n_test_defective": 18,
+  "threshold_rule": "compare condition-specific calibration with fixed clean validation-normal threshold",
+  "limitations": "Synthetic PIL brightness/contrast perturbations; not real production-condition domain shift.",
+  "device": "cpu",
+  "conditions": {
+    "clean": {
+      "brightness_factor": 1.0,
+      "contrast_factor": 1.0,
+      "image_auroc": 0.8575498575498576,
+      "threshold_from_condition_validation_p99": 42.799374389648435,
+      "condition_calibrated_operating_rates": {
+        "false_rejection_rate": 0.13675213675213677,
+        "missed_defect_rate": 0.16666666666666666
+      },
+      "clean_validation_threshold_p99": 42.799374389648435,
+      "fixed_clean_operating_rates": {
+        "false_rejection_rate": 0.13675213675213677,
+        "missed_defect_rate": 0.16666666666666666
+      }
+    },
+    "dim_0.65": {
+      "brightness_factor": 0.65,
+      "contrast_factor": 1.0,
+      "image_auroc": 0.8414055080721747,
+      "threshold_from_condition_validation_p99": 41.90032653808593,
+      "condition_calibrated_operating_rates": {
+        "false_rejection_rate": 0.11965811965811966,
+        "missed_defect_rate": 0.2222222222222222
+      },
+      "clean_validation_threshold_p99": 42.799374389648435,
+      "fixed_clean_operating_rates": {
+        "false_rejection_rate": 0.08547008547008547,
+        "missed_defect_rate": 0.2777777777777778
+      }
+    },
+    "bright_1.35": {
+      "brightness_factor": 1.35,
+      "contrast_factor": 1.0,
+      "image_auroc": 0.8171889838556505,
+      "threshold_from_condition_validation_p99": 47.7489916229248,
+      "condition_calibrated_operating_rates": {
+        "false_rejection_rate": 0.05128205128205128,
+        "missed_defect_rate": 0.4444444444444444
+      },
+      "clean_validation_threshold_p99": 42.799374389648435,
+      "fixed_clean_operating_rates": {
+        "false_rejection_rate": 0.38461538461538464,
+        "missed_defect_rate": 0.16666666666666666
+      }
+    },
+    "low_contrast_0.70": {
+      "brightness_factor": 1.0,
+      "contrast_factor": 0.7,
+      "image_auroc": 0.8537511870845204,
+      "threshold_from_condition_validation_p99": 39.86510688781738,
+      "condition_calibrated_operating_rates": {
+        "false_rejection_rate": 0.1623931623931624,
+        "missed_defect_rate": 0.16666666666666666
+      },
+      "clean_validation_threshold_p99": 42.799374389648435,
+      "fixed_clean_operating_rates": {
+        "false_rejection_rate": 0.06837606837606838,
+        "missed_defect_rate": 0.3888888888888889
+      }
+    }
+  },
+  "timestamp_utc": "2026-12-16T13:59:00.970858+00:00"
+}

@@ -1,0 +1,11 @@
+institution,faculty_or_lab,priority,opportunity_type,deadline,eligibility_checked,recent_paper_checked,tailored_email_ready,contacted,reply,application_submitted,notes
+IIT Delhi ScAI,Chetan Arora,1,Research internship,,,No,No,No,No,No,Vision and anomaly localization
+IIT Delhi ScAI,Smruti Ranjan Sarangi,1,Research internship,,,No,No,No,No,No,Edge AI hardware
+IIT Delhi ScAI,Sudipan Saha,1,Research internship,,,No,No,No,No,No,Limited data and vision
+IIT Delhi ScAI,Hariprasad Kodamana,1,Research internship,,No,No,No,No,No,No,Spatiotemporal anomaly detection; verify internship availability
+IIT Delhi ScAI,Prathosh A. P.,1,Research internship,,,No,No,No,No,No,Multimodal vision/audio
+IIT Madras WSAI,Ram Prabhakar,2,Research internship,,,No,No,No,No,No,Few-shot and 3D vision
+IIT Madras,SENSE group,2,Research internship,,,No,No,No,No,No,Identify named supervisor
+IIT Madras,Image Processing and Computer Vision Lab,2,Research internship,,,No,No,No,No,No,Identify named supervisor
+IISc Bengaluru,Anirban Chakraborty,3,Research internship,,,No,No,No,No,No,Cross-modal visual computing
+IISc Bengaluru,R. Venkatesh Babu,3,Research internship,,,No,No,No,No,No,Vision and AI
