@@ -1,0 +1,13 @@
+{
+  "source": "/tmp/defectvision-bench/efficientad_ksdd_fold0_20261221_131916.scores.jsonl",
+  "n_defective": 18,
+  "n_normal": 117,
+  "image_auroc": 0.7711301044634378,
+  "bootstrap_95_percentile_ci": [
+    0.6519468186134852,
+    0.878454415954416
+  ],
+  "replicates": 2000,
+  "seed": 42,
+  "interpretation": "Within-fold image resampling; excludes training, threshold and site-shift uncertainty."
+}
