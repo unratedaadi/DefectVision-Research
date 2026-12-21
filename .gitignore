@@ -16,6 +16,7 @@ research_outputs/reports/**
 !research_outputs/reports/.gitkeep
 !research_outputs/reports/*.json
 !research_outputs/reports/*.md
+!research_outputs/reports/*.jsonl
 *.ckpt
 *.onnx
 *.engine

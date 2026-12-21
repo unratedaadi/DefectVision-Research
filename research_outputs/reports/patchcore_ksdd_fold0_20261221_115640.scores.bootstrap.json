@@ -1,0 +1,13 @@
+{
+  "source": "/tmp/defectvision-bench/patchcore_ksdd_fold0_20261221_115640.scores.jsonl",
+  "n_defective": 18,
+  "n_normal": 117,
+  "image_auroc": 0.8528015194681862,
+  "bootstrap_95_percentile_ci": [
+    0.7103276353276353,
+    0.9705603038936372
+  ],
+  "replicates": 2000,
+  "seed": 42,
+  "interpretation": "Within-fold image resampling; excludes training, threshold and site-shift uncertainty."
+}

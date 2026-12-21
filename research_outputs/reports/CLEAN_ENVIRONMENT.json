@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-20T17:32:30.885526+00:00",
+  "python": "3.11.15",
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "processor": "arm",
+  "machine": "arm64",
+  "installation": "uv venv --python /opt/homebrew/bin/python3.11 /tmp/defectvision-repro; from code/: uv pip install --python /tmp/defectvision-repro/bin/python -r requirements.lock",
+  "dependency_lock": "code/requirements.lock",
+  "device": "Apple M4 Mac (development machine)",
+  "edge_device_tested": false,
+  "note": "The first environment under the synced workspace timed out reading PyTorch source; the benchmark environment was rebuilt under /tmp."
+}

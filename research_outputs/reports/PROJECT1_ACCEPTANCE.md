@@ -4,16 +4,16 @@ Reviewed against the requested checklist. The public repository is a research re
 
 | Requirement | Evidence in this repository | Current verdict |
 |---|---|---|
-| PatchCore training/inference | `code/src/defectvision/{models,engine,cli}.py`; six fold/resolution JSON reports; local fold checkpoints under `code/models/runs/` | Demonstrated by saved runs; independent clean rerun pending |
+| PatchCore training/inference | `code/src/defectvision/{models,engine,cli}.py`; six fold/resolution JSON reports; new fold-0 clean fit and CPU benchmark in `CLEAN_REPRODUCTION.md` | Independent fold-0 clean rerun completed; folds 1–2 rerun pending |
 | EfficientAD independent training/inference | Same pipeline with separate model selection and checkpoints; three fold JSON reports; 100-epoch fold-1 training progress image local to this workspace | Demonstrated by saved runs; exact original auxiliary-data protocol differs |
-| Industrial dataset | Official KolektorSDD archives, preparation script, documented fold manifests in `code/data/raw/ksdd_fold{0,1,2}` | Documented; dataset license is CC BY-NC-SA 4.0 |
+| Industrial dataset | Official KolektorSDD archives, preparation script, documented fold manifests in `code/data/raw/ksdd_fold{0,1,2}`; three folds regenerated from verified official ZIPs in local scratch and passed full validator | Documented and content-validated; dataset license is CC BY-NC-SA 4.0 |
 | Pixel anomaly maps | Benchmark pixel AUROC/AUPRO; `code/scripts/visualize_localization.py`; local `patchcore_localization.png` | Demonstrated locally; licensed imagery excluded from Git |
 | Same-test model comparison | `THREE_FOLD_COMPARISON.md` and listed JSON reports | Yes, same held-out images and validation rule per fold |
 | Edge optimization | Batch-one Mac CPU latency; 224/256/320 inference-resolution sensitivity where supported | Development-machine proxy only; no physical edge device or power measurement |
 | Performance | Image AUROC, pixel AUROC, AUPRO (max FPR .3), false rejection and missed-defect rates in JSON and summaries | Measured; small positive sets limit precision |
 | Efficiency | Latency, throughput, peak process RSS, checkpoint bytes in benchmark JSON | Measured on Mac; fold-0 timing environment differs from later folds |
 | Robustness | Inference resolution and deterministic brightness/contrast perturbations | Partial; no real production lighting, new camera, or product-family shift |
-| Reproducibility | `code/README.md`, `code/pyproject.toml`, `code/config/default.yaml`, preparation/benchmark scripts, model checkpoints retained locally | Scripts and results present; environment is not locked; fresh clean-machine training rerun pending |
+| Reproducibility | `code/README.md`, `code/pyproject.toml`, `code/requirements.lock`, preparation/benchmark scripts, run hashes and per-image scores | Fresh fold-0 PatchCore fit/evaluation complete; full three-fold two-model rerun pending |
 
 ## Measured comparison at 256 pixels
 
@@ -40,4 +40,4 @@ From `code/`, create a Python 3.11 environment and install `python -m pip instal
 4. Obtain permitted alternate product/batch/camera/lighting data for genuine shift and product-variation evaluation. Synthetic brightness and contrast are a sensitivity check only.
 5. Repeat or bootstrap the small defect sets and report uncertainty around operating errors. Revise calibration if an operational claim is intended.
 
-**Decision:** The reproducible comparison and measured pilot are substantial, but the full acceptance condition is not yet met because a clean independent reproduction and real edge/production variation evidence are absent.
+**Decision:** The reproduced comparison and measured pilot are substantial, and a fresh fold-0 PatchCore run closely matched the saved result. The full acceptance condition is not yet met because an independent EfficientAD rerun, complete cross-fold rerun, and real edge/production variation evidence are absent.

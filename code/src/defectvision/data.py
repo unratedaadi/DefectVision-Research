@@ -13,7 +13,7 @@ REQUIRED_COLUMNS = {
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
 
 
-def validate_dataset(root: Path) -> list[str]:
+def validate_dataset(root: Path, check_hashes: bool = True) -> list[str]:
     """Return validation errors; does not alter source data."""
     errors: list[str] = []
     if not root.exists():
@@ -72,10 +72,14 @@ def validate_dataset(root: Path) -> list[str]:
                 mask = category / row.mask_path
                 if not mask.is_file():
                     errors.append(f"{category.name}: missing mask {row.mask_path}")
-        # Detect exact duplicates without printing or exporting any image content.
-        hashes: dict[str, str] = {}
-        for file in category.rglob("*"):
-            if file.is_file() and file.suffix.lower() in IMAGE_EXTS and "ground_truth" not in file.parts:
+        # Check the manifest used by training and evaluation. Local backup folders
+        # may sit beside a prepared fold and are not part of that dataset.
+        if check_hashes:
+            hashes: dict[str, str] = {}
+            for relative_path in df.relative_path:
+                file = category / relative_path
+                if not file.is_file() or file.suffix.lower() not in IMAGE_EXTS:
+                    continue  # Already reported above.
                 digest = hashlib.sha256(file.read_bytes()).hexdigest()
                 if digest in hashes:
                     errors.append(f"{category.name}: exact duplicate images {hashes[digest]} and {file}")

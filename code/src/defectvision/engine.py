@@ -200,4 +200,16 @@ def benchmark(model_name: str, category: str, data_root: Path, checkpoint: Path,
     output.mkdir(parents=True, exist_ok=True)
     path = output / f"{model_name}_{category}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
     path.write_text(json.dumps(result, indent=2))
+    # Save per-image scores so operating errors and AUROC uncertainty can be
+    # audited without rerunning inference. Paths stay relative to the dataset.
+    score_path = path.with_suffix(".scores.jsonl")
+    with score_path.open("w") as stream:
+        for (image, label, _), score, latency in zip(samples, scores, latencies):
+            stream.write(json.dumps({
+                "relative_path": str(image.relative_to(root)),
+                "label": label,
+                "image_score": float(score),
+                "latency_ms": float(latency),
+                "threshold": float(threshold),
+            }) + "\n")
     return path
