@@ -17,6 +17,7 @@ research_outputs/reports/**
 !research_outputs/reports/*.json
 !research_outputs/reports/*.md
 !research_outputs/reports/*.jsonl
+!research_outputs/reports/*.csv
 *.ckpt
 *.onnx
 *.engine

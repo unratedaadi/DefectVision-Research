@@ -1,0 +1,10 @@
+{
+  "model": "patchcore",
+  "category": "ksdd_fold0",
+  "image_size": 256,
+  "seed": 42,
+  "max_epochs": 1,
+  "accelerator": "auto",
+  "anomalib_version": "1.2.0",
+  "auxiliary_data": null
+}
